@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 1st Mensiversary — Spesial Untukmu</title>
+  <meta name="description" content="Website romantis perayaan 1 bulan pacaran penuh bunga mawar merah, foto kenangan, kata-kata manis, dan surat cinta." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=16" />
+</head>
+<body class="locked">
+  <!-- Falling Rose Petals & Sparkles Canvas -->
+  <canvas id="petals-canvas" aria-hidden="true"></canvas>
+
+  <!-- Reusable SVG Rose Garland Definition -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <radialGradient id="roseOuter" cx="35%" cy="30%" r="75%">
+        <stop offset="0%" stop-color="#f25777" />
+        <stop offset="55%" stop-color="#b81637" />
+        <stop offset="100%" stop-color="#5c0819" />
+      </radialGradient>
+      <radialGradient id="roseInner" cx="40%" cy="35%" r="70%">
+        <stop offset="0%" stop-color="#ffb3c4" />
+        <stop offset="45%" stop-color="#d62449" />
+        <stop offset="100%" stop-color="#6e0b1f" />
+      </radialGradient>
+      <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#5c8a5e" />
+        <stop offset="100%" stop-color="#224228" />
+      </linearGradient>
+      <linearGradient id="goldStem" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fbe5be" />
+        <stop offset="100%" stop-color="#b37d35" />
+      </linearGradient>
+      <g id="rose-bloom">
+        <!-- Outer scalloped dark crimson petals -->
+        <path d="M0,-23 C9,-23 14,-15 12,-7 C20,-10 25,-1 20,7 C24,15 15,22 7,17 C4,25 -7,25 -10,16 C-18,20 -25,11 -19,3 C-26,-4 -20,-15 -11,-12 C-12,-20 -5,-23 0,-23 Z" fill="url(#roseOuter)" stroke="#4c0615" stroke-width="0.6" />
+        <!-- Mid velvety overlapping petals -->
+        <path d="M-2,-17 C7,-19 16,-11 13,-2 C18,5 12,15 3,13 C-3,18 -14,13 -13,4 C-19,-3 -13,-14 -4,-13 C-3,-15 -3,-16 -2,-17 Z" fill="#a81434" opacity="0.92" />
+        <path d="M-12,-6 C-9,-14 2,-16 8,-9 C12,-4 9,4 3,6 C-5,9 -14,3 -12,-6 Z" fill="url(#roseInner)" stroke="#750c23" stroke-width="0.5" />
+        <!-- Inner spiral fold petals -->
+        <path d="M6,-8 C12,-2 10,8 2,11 C-6,13 -12,6 -9,-2 C-5,4 4,4 7,-2 C8,-4 7,-6 6,-8 Z" fill="#d93256" opacity="0.9" />
+        <path d="M-7,-5 C-3,-11 7,-10 8,-2 C8,3 3,7 -3,6 C-8,5 -10,0 -7,-5 Z" fill="#f06786" opacity="0.88" />
+        <path d="M-4,-2 C-1,-7 6,-5 5,1 C4,5 -2,5 -4,1 C-1,2 2,1 2,-2 C1,-4 -2,-4 -4,-2 Z" fill="#ffc4d2" opacity="0.95" />
+        <path d="M-1,-1 C1,-4 4,-1 2,2 C0,3 -2,1 -1,-1 Z" fill="#9c102e" />
+      </g>
+      <g id="leaf-shape">
+        <path d="M0,0 C14,-12 34,-10 44,0 C34,12 14,14 0,0 Z" fill="url(#leafGrad)" />
+        <path d="M2,0 Q20,-1 40,0" stroke="#99bf97" stroke-width="0.9" fill="none" opacity="0.7" />
+      </g>
+      <g id="corner-bouquet">
+        <!-- Gold vines -->
+        <path d="M8,18 C75,18 140,8 215,12" stroke="url(#goldStem)" stroke-width="1.8" fill="none" opacity="0.72" />
+        <path d="M18,8 C18,75 10,145 14,210" stroke="url(#goldStem)" stroke-width="1.8" fill="none" opacity="0.72" />
+        <path d="M20,24 Q92,58 146,18" stroke="url(#goldStem)" stroke-width="1.2" fill="none" opacity="0.55" />
+        <path d="M26,22 Q54,96 20,152" stroke="url(#goldStem)" stroke-width="1.2" fill="none" opacity="0.55" />
+        <!-- Leaves -->
+        <use href="#leaf-shape" transform="translate(68,18) rotate(-18) scale(0.95)" />
+        <use href="#leaf-shape" transform="translate(105,22) rotate(24) scale(0.85)" />
+        <use href="#leaf-shape" transform="translate(148,14) rotate(-8) scale(0.8)" />
+        <use href="#leaf-shape" transform="translate(22,74) rotate(82) scale(0.95)" />
+        <use href="#leaf-shape" transform="translate(28,112) rotate(56) scale(0.8)" />
+        <use href="#leaf-shape" transform="translate(18,152) rotate(98) scale(0.76)" />
+        <use href="#leaf-shape" transform="translate(46,48) rotate(36) scale(0.88)" />
+        <!-- Baby's breath & gold sparkles -->
+        <circle cx="132" cy="36" r="4" fill="#fff0f4" />
+        <circle cx="142" cy="28" r="3" fill="#fbe5be" />
+        <circle cx="182" cy="18" r="3.6" fill="#ffe8ee" />
+        <circle cx="38" cy="138" r="3.8" fill="#fff0f4" />
+        <circle cx="28" cy="176" r="3" fill="#fbe5be" />
+        <circle cx="76" cy="56" r="3.5" fill="#ffe8ee" />
+        <!-- Blooming Roses -->
+        <use href="#rose-bloom" transform="translate(36,36) scale(1.18)" />
+        <use href="#rose-bloom" transform="translate(86,28) scale(0.82) rotate(35)" />
+        <use href="#rose-bloom" transform="translate(30,88) scale(0.84) rotate(-25)" />
+        <use href="#rose-bloom" transform="translate(128,18) scale(0.58) rotate(55)" />
+        <use href="#rose-bloom" transform="translate(19,134) scale(0.58) rotate(-40)" />
+        <use href="#rose-bloom" transform="translate(64,62) scale(0.52) rotate(12)" />
+        <!-- Tiny hanging gold pearl drops -->
+        <path d="M52,70 L52,96" stroke="#fbe5be" stroke-width="0.9" opacity="0.65" />
+        <circle cx="52" cy="99" r="3.2" fill="#fbe5be" />
+        <path d="M106,38 L106,58" stroke="#fbe5be" stroke-width="0.9" opacity="0.6" />
+        <circle cx="106" cy="61" r="2.6" fill="#fbe5be" />
+      </g>
+    </defs>
+  </svg>
+
+  <!-- Corner Floral Garlands -->
+  <svg class="corner-garland corner-tl" viewBox="0 0 225 220" aria-hidden="true"><use href="#corner-bouquet" /></svg>
+  <svg class="corner-garland corner-tr" viewBox="0 0 225 220" aria-hidden="true"><use href="#corner-bouquet" /></svg>
+  <svg class="corner-garland corner-bl" viewBox="0 0 225 220" aria-hidden="true"><use href="#corner-bouquet" /></svg>
+  <svg class="corner-garland corner-br" viewBox="0 0 225 220" aria-hidden="true"><use href="#corner-bouquet" /></svg>
+
+  <!-- ============================================================
+       OPENING ENVELOPE CURTAIN
+       ============================================================ -->
+  <div id="envelope-curtain" class="envelope-curtain">
+    <div class="envelope-intro-label">Ada Surat Spesial Untukmu</div>
+    <p class="envelope-intro-sub">Merayakan 1 bulan pertama kita yang penuh cinta</p>
+
+    <div id="envelope-wrapper" class="envelope-wrapper" role="button" tabindex="0" aria-label="Buka amplop surat cinta">
+      <svg class="envelope-rose top-left" viewBox="-40 -40 80 80" aria-hidden="true">
+        <use href="#leaf-shape" transform="translate(8,14) rotate(22) scale(0.75)" />
+        <use href="#leaf-shape" transform="translate(-8,12) rotate(125) scale(0.72)" />
+        <use href="#leaf-shape" transform="translate(4,-10) rotate(-32) scale(0.68)" />
+        <use href="#rose-bloom" transform="translate(0,0) scale(0.95)" />
+        <use href="#rose-bloom" transform="translate(19,-10) scale(0.55) rotate(35)" />
+        <circle cx="-18" cy="18" r="2.8" fill="#ffe8ee" />
+        <circle cx="24" cy="10" r="2.2" fill="#fbe5be" />
+      </svg>
+      <svg class="envelope-rose bottom-right" viewBox="-40 -40 80 80" aria-hidden="true">
+        <use href="#leaf-shape" transform="translate(8,14) rotate(22) scale(0.75)" />
+        <use href="#leaf-shape" transform="translate(-8,12) rotate(125) scale(0.72)" />
+        <use href="#leaf-shape" transform="translate(4,-10) rotate(-32) scale(0.68)" />
+        <use href="#rose-bloom" transform="translate(0,0) scale(0.95)" />
+        <use href="#rose-bloom" transform="translate(19,-10) scale(0.55) rotate(35)" />
+        <circle cx="-18" cy="18" r="2.8" fill="#ffe8ee" />
+        <circle cx="24" cy="10" r="2.2" fill="#fbe5be" />
+      </svg>
+
+      <div class="envelope-body">
+        <div class="envelope-letter-peek">
+          <div class="peek-script">Happy 1st Month</div>
+          <div class="peek-date" id="peek-date">Spesial Untuk Sayangku</div>
+        </div>
+        <div class="envelope-front-left"></div>
+        <div class="envelope-front-right"></div>
+        <div class="envelope-front-bottom"></div>
+        <div class="envelope-flap"></div>
+        <div class="wax-seal" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <button id="open-envelope-btn" class="open-hint-btn" type="button">
+      <span>Buka Surat Cinta</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- ============================================================
+       STICKY ROMANTIC NAVIGATION
+       ============================================================ -->
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Navigasi Utama">
+      <a href="#beranda" class="brand-mark" data-nav="beranda">
+        <span class="brand-heart" aria-hidden="true">♥</span>
+        <span class="brand-name" id="nav-brand">Aku &amp; Kamu</span>
+      </a>
+      <div class="nav-links">
+        <button class="nav-link active" type="button" data-nav="beranda">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v10h-5v-6h-2v6H6V11H3l9-8z"/></svg>
+          Beranda
+        </button>
+        <button class="nav-link" type="button" data-nav="galeri">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+          Galeri Kita
+        </button>
+        <button class="nav-link" type="button" data-nav="surat">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          Surat Cinta
+        </button>
+        <button class="nav-link" type="button" data-nav="kata">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          Kata &amp; Janji
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ============================================================
+       MAIN MULTI-PAGE CONTENT
+       ============================================================ -->
+  <main class="app-main">
+    <!-- PAGE 1: BERANDA -->
+    <section id="page-beranda" class="page-section active" aria-labelledby="hero-title">
+      <div class="hero-card">
+        <div class="hero-badge-row" id="hero-eyebrow">Happy 1st Mensiversary</div>
+        <h1 id="hero-title" class="hero-title">Satu Bulan Penuh Cinta</h1>
+        <div class="hero-names">
+          <span id="hero-my-name">Aku</span>
+          <span class="heart-sep" aria-hidden="true">❤</span>
+          <span id="hero-partner-name">Sayangku</span>
+        </div>
+        <p id="hero-subtitle" class="hero-subtitle"></p>
+
+        <div class="hero-actions">
+          <button class="btn-primary" type="button" data-nav="surat">
+            Baca Surat Cinta
+          </button>
+          <button class="btn-outline" type="button" data-nav="galeri">
+            Lihat Galeri Foto
+          </button>
+        </div>
+      </div>
+
+      <!-- Couple Spotlight Card -->
+      <div class="spotlight-grid">
+        <div class="polaroid-frame">
+          <img id="spotlight-img" src="images/foto-utama.jpg" alt="Foto kenangan manis kita" />
+          <div id="spotlight-caption" class="polaroid-caption"></div>
+        </div>
+        <div class="spotlight-content">
+          <h3>Merayakan 30 Hari Paling Manis</h3>
+          <blockquote id="spotlight-quote" class="spotlight-quote"></blockquote>
+          <div class="mini-stats">
+            <span class="mini-chip" id="hero-date-chip">30 Nov — 30 Des</span>
+            <span class="mini-chip">100% Cinta &amp; Rindu</span>
+            <span class="mini-chip">Menuju Selamanya</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Page Cards -->
+      <div class="feature-cards">
+        <article class="feature-card" data-nav="galeri">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+          </div>
+          <h4>Galeri Kita</h4>
+          <span class="feature-link-label">Buka Galeri →</span>
+        </article>
+
+        <article class="feature-card" data-nav="surat">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </div>
+          <h4>Surat Cinta</h4>
+          <span class="feature-link-label">Baca Surat →</span>
+        </article>
+
+        <article class="feature-card" data-nav="kata">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </div>
+          <h4>Kata &amp; Janji</h4>
+          <span class="feature-link-label">Buka Kejutan →</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- PAGE 2: GALERI KITA -->
+    <section id="page-galeri" class="page-section" aria-labelledby="galeri-title">
+      <div class="section-header">
+        <span class="eyebrow">Album Kenangan</span>
+        <h2 id="galeri-title" class="section-title">Galeri Kita</h2>
+        <p id="galeri-subtitle" class="section-subtitle">
+          Pilih salah satu kartu di bawah ini untuk membuka foto-foto kita per bagian.
+        </p>
+        <div class="ornament-divider" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        </div>
+      </div>
+
+      <div id="gallery-albums" class="gallery-albums"></div>
+
+      <div id="gallery-section-bar" class="gallery-section-bar" hidden>
+        <button id="gallery-back-btn" class="btn-outline gallery-back-btn" type="button">
+          ← Semua Bagian
+        </button>
+        <div id="gallery-section-tabs" class="gallery-section-tabs" role="tablist" aria-label="Pilih bagian foto"></div>
+      </div>
+
+      <div id="gallery-grid" class="gallery-grid" hidden></div>
+    </section>
+
+    <!-- PAGE 3: SURAT CINTA -->
+    <section id="page-surat" class="page-section" aria-labelledby="surat-title">
+      <div class="section-header">
+        <span class="eyebrow">Dari Lubuk Hati</span>
+        <h2 id="surat-title" class="section-title">Surat Cinta Untukmu</h2>
+        <p class="section-subtitle">
+          Beberapa kata sederhana yang mungkin belum sempat kuucapkan secara langsung.
+        </p>
+        <div class="ornament-divider" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        </div>
+      </div>
+
+      <div class="letter-stage">
+        <article class="parchment-paper">
+          <div class="letter-seal-top" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </div>
+          <h3 id="letter-greeting" class="letter-greeting"></h3>
+          <div id="letter-body" class="letter-body"></div>
+          <div class="letter-signature-block">
+            <div id="letter-closing" class="closing"></div>
+            <div id="letter-signature" class="sign"></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="letter-controls">
+        <button id="burst-from-letter-btn" class="btn-primary" type="button">
+          Kirim Peluk &amp; Mawar
+        </button>
+        <button class="btn-outline" type="button" data-nav="kata">
+          Lanjut ke Kata &amp; Janji →
+        </button>
+      </div>
+    </section>
+
+    <!-- PAGE 4: KATA ROMANTIS, TIMELINE & JANJI -->
+    <section id="page-kata" class="page-section" aria-labelledby="kata-title">
+      <div class="section-header">
+        <span class="eyebrow">Pesan &amp; Harapan</span>
+        <h2 id="kata-title" class="section-title">Kata Romantis &amp; Janji</h2>
+        <p class="section-subtitle">
+          Sentuh setiap kartu untuk membuka alasan kecil kenapa aku selalu bersyukur memilikimu.
+        </p>
+        <div class="ornament-divider" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        </div>
+      </div>
+
+      <!-- Rotating Romantic Quotes -->
+      <div class="quote-carousel-box">
+        <div class="quote-mark" aria-hidden="true">“</div>
+        <p id="quote-display" class="quote-text"></p>
+        <div class="quote-actions">
+          <button id="prev-quote-btn" class="btn-outline" type="button">← Sebelumnya</button>
+          <button id="next-quote-btn" class="btn-primary" type="button">Kata Berikutnya →</button>
+        </div>
+      </div>
+
+      <!-- Flip Cards -->
+      <h3 class="sub-heading">6 Alasan Aku Sayang Kamu</h3>
+      <p class="sub-desc">Klik masing-masing kartu merah untuk membaliknya</p>
+      <div id="reasons-grid" class="reasons-grid"></div>
+
+      <!-- Final Surprise Call to Action -->
+      <div class="surprise-banner">
+        <h3>Ada Kejutan Kecil Nih</h3>
+        <p>Kalau kamu sudah selesai membaca semuanya dan lagi tersenyum sekarang, tekan tombol di bawah ini ya.</p>
+        <button id="open-surprise-btn" class="btn-primary surprise-btn" type="button">
+          Klik Kalau Kamu Sayang Aku ♥
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span class="footer-script">Happy 1st Mensiversary</span>
+  </footer>
+
+  <!-- Lightbox Modal for Gallery -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Detail foto">
+    <div class="lightbox-card">
+      <button id="lb-close" class="lb-close" type="button" aria-label="Tutup">×</button>
+      <button id="lb-prev" class="lb-nav lb-prev" type="button" aria-label="Foto sebelumnya">‹</button>
+      <button id="lb-next" class="lb-nav lb-next" type="button" aria-label="Foto berikutnya">›</button>
+      <img id="lb-img" src="" alt="" />
+      <div id="lb-date" class="lb-date"></div>
+      <h3 id="lb-title"></h3>
+      <p id="lb-caption"></p>
+    </div>
+  </div>
+
+  <!-- Surprise Modal -->
+  <div id="surprise-modal" class="surprise-modal" role="dialog" aria-modal="true" aria-label="Kejutan cinta">
+    <div class="surprise-dialog">
+      <button id="surprise-close" class="lb-close" type="button" aria-label="Tutup">×</button>
+      <h3>Aku Lebih Sayang Kamu!</h3>
+      <p class="dialog-sub">Ini tiga kupon cinta spesial yang bisa kamu klaim kapan saja:</p>
+      <div id="coupon-list" class="coupon-list"></div>
+      <button id="surprise-shower-btn" class="btn-primary" type="button">
+        Hujani Mawar Lagi ♥
+      </button>
+    </div>
+  </div>
+
+  <!-- Floating Music Player Button -->
+  <button id="music-fab" class="music-fab" type="button" aria-label="Putar atau hentikan lagu Coming Up Roses">
+    <span class="music-disc" aria-hidden="true">♪</span>
+    <span id="music-label">Putar Coming Up Roses</span>
+  </button>
+  <audio id="custom-audio" loop preload="none"></audio>
+  <div id="yt-player-host" class="yt-player-host" aria-hidden="true">
+    <div id="yt-player"></div>
+  </div>
+
+  <script src="js/data.js?v=16"></script>
+  <script src="js/script.js?v=16"></script>
+</body>
+</html>
